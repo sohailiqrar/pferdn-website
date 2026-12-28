@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PferdN — Engineers who understand business</title>
+<meta name="description" content="A founder-led technology company building purpose-built software, data and automation solutions for growing businesses.">
+<link rel="canonical" href="https://pferdn.in/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f3ee">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pferdn.in/">
+<meta property="og:title" content="PferdN — Engineers who understand business">
+<meta property="og:description" content="A founder-led technology company building purpose-built software, data and automation solutions for growing businesses.">
+<meta property="og:image" content="https://pferdn.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --bg-alt: #ece9e2;
+    --ink: #15171b;
+    --ink-soft: #4a4d55;
+    --ink-mute: #80838b;
+    --rule: #d9d5cc;
+    --accent: #a2522c;
+    --dark: #121417;
+    --dark-ink: #e9e6df;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --wrap: 1200px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+  section { padding: clamp(80px, 11vw, 140px) 0; overflow-x: clip; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 28px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; margin: 0; }
+  h2 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.05; max-width: 16ch; }
+  h2 em { font-style: italic; font-weight: 300; color: var(--ink-soft); }
+  .lede { font-size: clamp(17px, 1.5vw, 19px); color: var(--ink-soft); max-width: 58ch; margin: 0; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .site-header.scrolled { border-color: var(--rule); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand .pferdn-logo { display: block; height: 34px; width: auto; overflow: visible; }
+  @media (max-width: 760px) { .brand .pferdn-logo { height: 28px; } }
+  .nav { display: flex; gap: 32px; }
+  .nav a { font-size: 14px; color: var(--ink-soft); text-decoration: none; transition: color .2s; }
+  .nav a:hover { color: var(--ink); }
+  @media (max-width: 760px) { .nav { display: none; } }
+
+  /* ---------- Industries ---------- */
+  .industries-head {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end;
+    margin-bottom: clamp(56px, 7vw, 88px);
+  }
+  @media (max-width: 900px) { .industries-head { grid-template-columns: 1fr; gap: 28px; } }
+
+  .industry-scroller {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: clamp(40px, 6vw, 96px); border-top: 1px solid var(--ink);
+  }
+  .scroll-steps { grid-column: 1; grid-row: 1; }
+  .scroll-visual {
+    grid-column: 2; grid-row: 1; align-self: start;
+    position: sticky; top: max(92px, calc(50vh - 230px));
+    padding-top: 40px;
+  }
+
+  /* Pinned picture: layers are stacked; JS sets --r (0→1) as you scroll,
+     which wipes the next picture up from the bottom and settles its zoom. */
+  .visual-frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px;
+    background: var(--bg-alt);
+    box-shadow: 0 40px 80px -40px rgba(21, 23, 27, .35);
+  }
+  .visual-layer {
+    position: absolute; inset: 0; overflow: hidden;
+    clip-path: inset(calc((1 - var(--r, 0)) * 100%) 0 0 0);
+  }
+  .visual-layer:first-child { --r: 1; }
+  .visual-layer svg, .visual-layer img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: translateY(calc((1 - var(--r, 0)) * 18%)) scale(calc(1.14 - .14 * var(--r, 0)));
+    transform-origin: center bottom;
+  }
+  .visual-layer .tag {
+    position: absolute; left: 20px; bottom: 18px;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .78); backdrop-filter: blur(6px);
+    font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .visual-layer .tag b { color: var(--c); font-weight: 600; margin-right: 8px; }
+
+  /* Ambient motion inside the art (only on the current picture) */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @keyframes twinkle { 50% { transform: scale(.6); opacity: .5; } }
+  .art-spin, .art-spin-rev, .art-bob, .art-twinkle { transform-box: fill-box; transform-origin: center; }
+  .art-spin { animation: spin 24s linear infinite; }
+  .art-spin-rev { animation: spin 16s linear infinite reverse; }
+  .art-flow { animation: flow 1.2s linear infinite; }
+  .art-bob { animation: bob 4s ease-in-out infinite; }
+  .art-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+  .visual-layer:not(.is-active) * { animation-play-state: paused; }
+
+  /* Index under the picture: counter, current name, per-industry scroll progress */
+  .scroll-index { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
+  .scroll-index .count { font: 500 13px/1 var(--sans); letter-spacing: .08em; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+  .scroll-index .count b { color: var(--active-c); font-weight: 600; transition: color .4s; }
+  .scroll-index .label {
+    flex: 1; min-width: 0; font: 400 17px/1.2 var(--serif);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .segs { display: flex; gap: 6px; }
+  .seg { all: unset; cursor: pointer; width: 34px; height: 24px; display: grid; align-items: center; }
+  .seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg-track { position: relative; display: block; height: 3px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+  .seg-fill { position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: left; }
+  .seg:hover .seg-track { background: #c7c2b7; }
+
+  /* Steps: one tall block per industry; the one at the centre line is active */
+  .step {
+    min-height: 80vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 48px 0;
+  }
+  .step:first-child { justify-content: flex-start; padding-top: 72px; min-height: 70vh; }
+  .step-num {
+    display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
+    font: 500 13px/1 var(--sans); letter-spacing: .08em; color: var(--c);
+  }
+  .step-num::after { content: ""; width: 48px; height: 1px; background: currentColor; }
+  .step h3 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; margin-bottom: 32px; max-width: 14ch; }
+  .step .kicker {
+    font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--c); margin: 0 0 16px;
+  }
+  .capabilities { list-style: none; margin: 0; padding: 0; counter-reset: cap; max-width: 440px; }
+  .capabilities li {
+    counter-increment: cap;
+    display: grid; grid-template-columns: 32px 1fr; align-items: baseline;
+    padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 16px;
+  }
+  .capabilities li:first-child { border-top: 1px solid var(--rule); }
+  .capabilities li::before {
+    content: counter(cap, decimal-leading-zero);
+    font: 500 11px/1 var(--sans); color: var(--c); letter-spacing: .06em;
+  }
+
+  .js .step { opacity: .2; transition: opacity .6s var(--ease); }
+  .js .step.is-active { opacity: 1; }
+  .js .step .capabilities li { opacity: 0; transform: translateX(-14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+  .js .step.is-active .capabilities li { opacity: 1; transform: none; }
+  .js .step.is-active .capabilities li:nth-child(2) { transition-delay: .06s; }
+  .js .step.is-active .capabilities li:nth-child(3) { transition-delay: .12s; }
+  .js .step.is-active .capabilities li:nth-child(4) { transition-delay: .18s; }
+  .js .step.is-active .capabilities li:nth-child(5) { transition-delay: .24s; }
+
+  @media (max-width: 960px) {
+    /* Picture pins under the header; the steps scroll beneath it */
+    .industry-scroller { display: block; border-top: 0; }
+    .scroll-visual {
+      top: 68px; z-index: 5; padding: 16px 24px 4px; margin-inline: -24px;
+      background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    }
+    .scroll-index { margin-top: 12px; gap: 12px; }
+    .scroll-index .label { font-size: 15px; }
+    .seg { width: 20px; }
+    .step { min-height: 60vh; justify-content: flex-start; padding: 36px 0 24px; }
+    .step:first-child { padding-top: 36px; min-height: 60vh; }
+  }
+
+  .industries-foot {
+    display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between;
+    margin-top: clamp(56px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--rule);
+  }
+  .disclaimer { font-size: 13px; color: var(--ink-mute); max-width: 52ch; margin: 0; }
+  .cta-link {
+    display: inline-flex; align-items: center; gap: 14px; text-decoration: none;
+    font: 400 clamp(19px, 1.8vw, 22px)/1.3 var(--serif);
+  }
+  .cta-link .cta-muted { color: var(--ink-soft); }
+  .cta-link .cta-strong { border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: border-color .25s, color .25s; }
+  .cta-link svg { transition: transform .3s var(--ease); color: var(--accent); }
+  .cta-link:hover .cta-strong { color: var(--accent); border-color: var(--accent); }
+  .cta-link:hover svg { transform: translateX(4px); }
+
+
+  /* ---------- About ---------- */
+  .about { background: var(--dark); color: var(--dark-ink); }
+  .about .eyebrow { color: #d98b62; }
+  .about h2 em { color: #a9a59c; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+  .about-copy p { margin: 0 0 22px; color: #bdb9b0; font-size: 17px; }
+  .about-copy p:first-child {
+    font: 300 clamp(21px, 2vw, 25px)/1.45 var(--serif); color: var(--dark-ink); margin-bottom: 32px;
+  }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Where our engineers have worked (logo marquee) ---------- */
+  .alumni { padding: clamp(64px, 8vw, 104px) 0; }
+  .alumni-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px;
+    margin-bottom: clamp(36px, 4vw, 52px);
+  }
+  .alumni-head .eyebrow { margin-bottom: 18px; }
+  .alumni-head h2 { font-size: clamp(28px, 3.2vw, 40px); max-width: 20ch; }
+  .alumni-note { font-size: 13px; color: var(--ink-mute); max-width: 44ch; margin: 0; }
+
+  .marquee {
+    position: relative; overflow: hidden;
+    border-block: 1px solid var(--rule);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee-track { display: flex; width: max-content; }
+  .marquee.running .marquee-track { animation: marquee var(--marquee-dur, 30s) linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .logo-list { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+  /* Each item: the official logo, with the company name as a caption beneath */
+  .logo-item {
+    position: relative; height: 148px; padding: 0 clamp(40px, 5vw, 80px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    transition: opacity .35s var(--ease);
+  }
+  .logo-item + .logo-item::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+    border-radius: 50%; background: var(--rule);
+  }
+  .logo-mark { height: 48px; display: flex; align-items: center; }
+  .logo-mark img {
+    height: var(--h, 32px); width: auto; filter: grayscale(1); opacity: .6;
+    transition: filter .4s var(--ease), opacity .4s var(--ease), transform .4s var(--ease);
+  }
+  .logo-item .wordmark {
+    font: 500 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-mute); white-space: nowrap; transition: color .35s var(--ease);
+  }
+  /* If a logo file is missing, the name alone is shown, larger */
+  .logo-item.no-logo .logo-mark { display: none; }
+  .logo-item.no-logo .wordmark { font: 600 clamp(22px, 2.3vw, 30px)/1 var(--sans); letter-spacing: -.025em; text-transform: none; }
+
+  /* Highlight: hovering a logo restores its brand colour and quiets the rest */
+  .marquee:hover .logo-item { opacity: .35; }
+  .marquee .logo-item:hover { opacity: 1; }
+  .logo-item:hover .logo-mark img { filter: none; opacity: 1; transform: scale(1.1); }
+  .logo-item:hover .wordmark { color: var(--ink); }
+  /* Touch screens have no hover, so show the logos in colour there */
+  @media (hover: none) {
+    .logo-mark img { filter: none; opacity: .9; }
+  }
+
+  /* Without JS or with reduced motion: a static, centred row */
+  .marquee:not(.running) { -webkit-mask-image: none; mask-image: none; }
+  .marquee:not(.running) .marquee-track { width: auto; }
+  .marquee:not(.running) .logo-list { flex-wrap: wrap; justify-content: center; width: 100%; }
+
+  /* ---------- Experience ---------- */
+  .experience-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px; }
+  .experience-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .exp-item { padding: 32px 28px 8px 0; }
+  .exp-item + .exp-item { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .exp-item .num { font: 500 12px/1 var(--sans); letter-spacing: .08em; color: var(--accent); display: block; margin-bottom: 40px; }
+  .exp-item h3 { font-size: 22px; line-height: 1.2; margin-bottom: 14px; }
+  .exp-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  @media (max-width: 1000px) {
+    .experience-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item:nth-child(3) { padding-left: 0; border-left: 0; }
+    .exp-item:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 24px; }
+  }
+  @media (max-width: 600px) {
+    .experience-grid { grid-template-columns: 1fr; }
+    .exp-item, .exp-item + .exp-item { padding: 28px 0 4px; border-left: 0; }
+    .exp-item + .exp-item { border-top: 1px solid var(--rule); margin-top: 20px; }
+    .exp-item .num { margin-bottom: 20px; }
+  }
+
+  /* ---------- Founders ---------- */
+  .founders { background: var(--bg-alt); }
+  .founders-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: clamp(56px, 7vw, 80px); }
+  @media (max-width: 900px) { .founders-head { grid-template-columns: 1fr; gap: 28px; } }
+
+  .founder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+  @media (max-width: 960px) { .founder-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; } }
+
+  .founder {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(28px, 3vw, 40px); background: var(--bg);
+    border: 1px solid var(--rule); border-radius: 4px;
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .founder::before {
+    content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px;
+    background: var(--accent); border-radius: 4px 4px 0 0;
+    transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease);
+  }
+  .founder:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(21, 23, 27, .35); }
+  .founder:hover::before { transform: scaleX(1); }
+
+  .founder-num { margin: 0 0 28px; font: 500 12px/1 var(--sans); letter-spacing: .08em; color: var(--ink-mute); }
+  .founder h3 { font-size: clamp(26px, 2.4vw, 30px); line-height: 1.15; }
+  .founder .role {
+    margin: 10px 0 22px; font: 600 12px/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  }
+  .founder .bio { margin: 0 0 24px; font-size: 15.5px; color: var(--ink-soft); }
+
+  .leads { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 26px; padding: 0; }
+  .leads li {
+    padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px;
+    font-size: 12.5px; color: var(--ink); background: var(--bg-alt);
+  }
+  .prev-exp {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    margin: auto 0 22px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--ink-mute);
+  }
+  .founder .linkedin { align-self: flex-start; }
+  .prev-exp .label { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; margin-right: 4px; }
+  .prev-exp .org { color: var(--ink); font-weight: 500; }
+  .linkedin {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color .2s, border-color .2s;
+  }
+  .linkedin:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  .site-footer { padding: 48px 0; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-mute); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  /* ---------- Reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PferdN, back to top">
+      <svg class="pferdn-logo pl-play" aria-hidden="false" viewBox="0 0 6330 1582" role="img" aria-labelledby="pl-title">
+  <title id="pl-title">PferdN</title>
+  <style>
+  .pl-l { transform-box: fill-box; }
+  .pl-P { transform-origin: right center; }
+  .pl-N { transform-origin: left center; }
+  .pl-f, .pl-e, .pl-r, .pl-d { transform-origin: center bottom; }
+  .pl-burst { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+  /* 1. P and N rush in from the sides (ease-in) and collide on the centre line
+     2. both squash on impact while a burst flashes
+     3. they spring apart to their final places and 'ferd' rises out of the gap */
+  @keyframes pl-p {
+    0%   { transform: translateX(-1834px); opacity: 0; animation-timing-function: cubic-bezier(.6,0,1,.6); }
+    34%  { transform: translateX(1964px) scaleX(1); opacity: 1; animation-timing-function: ease-out; }
+    39%  { transform: translateX(1964px) scaleX(.86); }
+    46%  { transform: translateX(1964px) scaleX(1); animation-timing-function: cubic-bezier(.2,.9,.25,1); }
+    84%  { transform: translateX(-76px); }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes pl-n {
+    0%   { transform: translateX(2005px); opacity: 0; animation-timing-function: cubic-bezier(.6,0,1,.6); }
+    34%  { transform: translateX(-1793px) scaleX(1); opacity: 1; animation-timing-function: ease-out; }
+    39%  { transform: translateX(-1793px) scaleX(.86); }
+    46%  { transform: translateX(-1793px) scaleX(1); animation-timing-function: cubic-bezier(.2,.9,.25,1); }
+    84%  { transform: translateX(76px); }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes pl-rise {
+    0%   { opacity: 0; transform: translateY(392px) scale(.35); }
+    60%  { opacity: 1; transform: translateY(-56px) scale(1.06); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes pl-bang {
+    0%   { opacity: 0; transform: scale(.9); }
+    25%  { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.3); }
+  }
+  .pl-play .pl-P { animation: pl-p 1.9s both; }
+  .pl-play .pl-N { animation: pl-n 1.9s both; }
+  .pl-play .pl-e, .pl-play .pl-r { animation: pl-rise .7s cubic-bezier(.2,.8,.2,1) .9s both; }
+  .pl-play .pl-f, .pl-play .pl-d { animation: pl-rise .7s cubic-bezier(.2,.8,.2,1) 1.02s both; }
+  .pl-play .pl-burst { animation: pl-bang .55s ease-out .64s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .pl-play .pl-l, .pl-play .pl-burst { animation: none; }
+  }
+  </style>
+  <path class="pl-l pl-P" fill="#a2522c" d="M1201 633Q1201 765 1137 862.5Q1073 960 958.5 1013Q844 1066 691 1066Q585 1066 498.5 1043Q412 1020 345 975L354 925Q394 952 438 970Q482 988 528.5 996Q575 1004 621 1004Q716 1004 789 959Q862 914 904 829.5Q946 745 946 627Q946 487 894.5 386Q843 285 751 231Q659 177 537 177H442V1411Q442 1428 452.5 1439Q463 1450 485 1454L578 1467Q593 1469 599.5 1475.5Q606 1482 606 1495Q606 1506 598 1513Q590 1520 573 1520H74Q57 1520 48.5 1513Q40 1506 40 1495Q40 1474 66 1467L142 1454Q163 1449 173.5 1438.5Q184 1428 184 1412V230Q184 213 173.5 202Q163 191 143 186L65 173Q40 166 40 145Q40 133 48.5 126.5Q57 120 74 120H540Q744 120 892 185Q1040 250 1120.5 366Q1201 482 1201 633Z"/>
+  <path class="pl-l pl-f" fill="#15171b" d="M1686 1414Q1686 1433 1695 1444.5Q1704 1456 1723 1459L1831 1472Q1845 1473 1852 1479.5Q1859 1486 1859 1497Q1859 1520 1829 1520H1363Q1351 1520 1343 1514Q1335 1508 1335 1498Q1335 1488 1341.5 1481.5Q1348 1475 1361 1472L1421 1461Q1441 1456 1450.5 1445.5Q1460 1435 1460 1417V731Q1460 717 1453 707Q1446 697 1427 692L1345 673Q1326 666 1319 659Q1312 652 1312 643Q1312 634 1319.5 628Q1327 622 1341 622H1496L1461 645V620Q1461 589 1446.5 559Q1432 529 1413 497Q1394 465 1379.5 425.5Q1365 386 1365 335Q1365 217 1443.5 146.5Q1522 76 1656 76Q1742 76 1800.5 104Q1859 132 1888.5 178.5Q1918 225 1918 280Q1918 336 1890 364.5Q1862 393 1817 393Q1769 393 1739.5 362Q1710 331 1710 279V210Q1710 166 1687.5 143Q1665 120 1622 120Q1564 121 1532 157.5Q1500 194 1500 261Q1500 309 1518 349.5Q1536 390 1562 425.5Q1588 461 1614.5 493.5Q1641 526 1658.5 557.5Q1676 589 1676 623V653L1655 622H1861Q1876 622 1883.5 627.5Q1891 633 1891 643Q1891 659 1875.5 669Q1860 679 1827 679H1686Z"/>
+  <path class="pl-l pl-e" fill="#15171b" d="M2832 962Q2832 993 2814 1009.5Q2796 1026 2761 1026H2135V981H2567Q2601 981 2601 948Q2601 797 2549.5 719.5Q2498 642 2416 642Q2349 642 2299.5 683Q2250 724 2222.5 802Q2195 880 2195 991Q2195 1192 2285.5 1294Q2376 1396 2522 1396Q2620 1396 2690.5 1348Q2761 1300 2784 1218Q2793 1206 2799 1201.5Q2805 1197 2811 1197Q2820 1197 2824.5 1205Q2829 1213 2829 1225Q2823 1314 2770.5 1386Q2718 1458 2630.5 1500Q2543 1542 2433 1542Q2301 1542 2199.5 1485.5Q2098 1429 2041.5 1325.5Q1985 1222 1985 1083Q1985 938 2041 826.5Q2097 715 2200.5 651Q2304 587 2445 587Q2564 587 2651 635.5Q2738 684 2785 768.5Q2832 853 2832 962Z"/>
+  <path class="pl-l pl-r" fill="#15171b" d="M3273 1011Q3273 872 3312.5 777.5Q3352 683 3415.5 635.5Q3479 588 3550 588Q3633 588 3679 636.5Q3725 685 3725 773Q3725 846 3692.5 882.5Q3660 919 3611 919Q3562 919 3536.5 892Q3511 865 3510 815V782Q3509 749 3495 733Q3481 717 3448 717Q3411 717 3376 749.5Q3341 782 3319 847Q3297 912 3297 1012ZM3289 632 3297 911V1412Q3297 1432 3306 1443Q3315 1454 3337 1457L3429 1471Q3444 1474 3450.5 1480Q3457 1486 3457 1497Q3457 1507 3449 1513.5Q3441 1520 3425 1520H2993Q2977 1520 2969 1513.5Q2961 1507 2961 1497Q2961 1488 2967.5 1482Q2974 1476 2986 1472L3037 1462Q3053 1458 3060.5 1447.5Q3068 1437 3068 1417V755Q3068 739 3063 731.5Q3058 724 3045 723L2978 721Q2968 719 2962.5 713.5Q2957 708 2957 700Q2957 691 2963 685Q2969 679 2985 674L3199 611Q3226 601 3239 598Q3252 595 3261 595Q3274 595 3281 604Q3288 613 3289 632Z"/>
+  <path class="pl-l pl-d" fill="#15171b" d="M4510 1376 4506 1370V203Q4506 188 4501 180.5Q4496 173 4483 172L4418 170Q4406 168 4401 163Q4396 158 4396 149Q4396 140 4402 134Q4408 128 4423 123L4639 55Q4661 47 4674.5 43.5Q4688 40 4699 40Q4717 40 4726 50Q4735 60 4735 77V1414Q4735 1436 4743 1447Q4751 1458 4767 1462L4816 1472Q4829 1476 4834.5 1482Q4840 1488 4840 1497Q4840 1507 4832.5 1513.5Q4825 1520 4809 1520H4583Q4551 1520 4530.5 1500.5Q4510 1481 4510 1446ZM3821 1089Q3821 934 3881 821.5Q3941 709 4042 648.5Q4143 588 4266 588Q4377 588 4457.5 637.5Q4538 687 4588 777L4548 810Q4507 736 4446.5 696Q4386 656 4311 656Q4240 656 4182.5 699Q4125 742 4091.5 832Q4058 922 4058 1065Q4058 1195 4088.5 1280.5Q4119 1366 4173 1408.5Q4227 1451 4297 1451Q4362 1451 4424.5 1413.5Q4487 1376 4542 1296L4567 1330Q4491 1436 4403.5 1489Q4316 1542 4211 1542Q4099 1542 4010.5 1485.5Q3922 1429 3871.5 1326.5Q3821 1224 3821 1089Z"/>
+  <path class="pl-l pl-N" fill="#a2522c" d="M5384 1495Q5384 1506 5376 1513Q5368 1520 5350 1520H4992Q4975 1520 4966.5 1513Q4958 1506 4958 1495Q4958 1476 4985 1466L5045 1449Q5088 1435 5108.5 1412.5Q5129 1390 5129 1343V381Q5129 358 5124 344Q5119 330 5098 303L5009 178Q5000 164 4995 156Q4990 148 4990 141Q4990 130 4997.5 125Q5005 120 5018 120H5248Q5266 120 5278 128Q5290 136 5304 156L6083 1278L6053 1345V297Q6053 251 6033 228Q6013 205 5968 191L5890 174Q5863 163 5863 145Q5863 133 5871.5 126.5Q5880 120 5897 120H6256Q6273 120 6281.5 126.5Q6290 133 6290 145Q6290 163 6263 174L6202 191Q6160 204 6139 227Q6118 250 6118 297V1290Q6118 1311 6123 1327Q6128 1343 6137 1357L6203 1450Q6216 1469 6220 1479Q6224 1489 6224 1497Q6224 1507 6216.5 1513.5Q6209 1520 6193 1520H5952Q5922 1520 5922 1495Q5922 1483 5917.5 1472.5Q5913 1462 5896 1439L5132 340L5194 307V1344Q5194 1389 5214.5 1412Q5235 1435 5278 1449L5357 1466Q5384 1477 5384 1495Z"/>
+  <g class="pl-burst" stroke="#a2522c" stroke-width="70" stroke-linecap="round"><line x1="2727" y1="-119" x2="2585" y2="-423"/><line x1="3165" y1="-216" x2="3165" y2="-552"/><line x1="3603" y1="-119" x2="3745" y2="-423"/><line x1="3603" y1="1759" x2="3745" y2="2063"/><line x1="3165" y1="1856" x2="3165" y2="2192"/><line x1="2727" y1="1759" x2="2585" y2="2063"/></g>
+</svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#founders">Founders</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- =========================================================
+     INDUSTRIES WE SERVE
+     ========================================================= -->
+<section class="industries" id="industries" aria-labelledby="industries-title">
+  <div class="wrap">
+    <div class="industries-head reveal">
+      <div>
+        <p class="eyebrow">Industries We Serve</p>
+        <h2 id="industries-title">Different industries. <em>Purpose-built solutions.</em></h2>
+      </div>
+      <p class="lede">Every industry operates differently. We combine engineering expertise with an understanding of business operations to develop solutions tailored to the challenges, workflows and ambitions of each organisation.</p>
+    </div>
+
+    <div class="industry-scroller" style="--active-c:#4f6a8a">
+      <!--
+        Imagery: each .visual-layer holds a colour illustration by default.
+        To use photography, replace the <svg> with:
+        <img src="images/industry-01.jpg" alt="" loading="lazy">
+      -->
+      <div class="scroll-visual">
+        <div class="visual-frame" aria-hidden="true">
+          <div class="visual-layer is-active" style="--c:#4f6a8a; z-index:1">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="f-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8edf3"/><stop offset="1" stop-color="#c6d1de"/></linearGradient>
+            <linearGradient id="f-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3cfdc"/><stop offset=".55" stop-color="#7d92ab"/><stop offset="1" stop-color="#4c5e76"/></linearGradient>
+            <linearGradient id="f-shaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#617690"/><stop offset=".45" stop-color="#cdd7e2"/><stop offset="1" stop-color="#55687f"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#f-bg)"/>
+            <g stroke="#fff" stroke-opacity=".6" fill="none">
+            <path d="M0 300H640M0 240H640M0 180H640M0 120H640M0 60H640"/>
+            <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+            </g>
+            <ellipse cx="262" cy="288" rx="92" ry="10" fill="#2c3a4c" opacity=".14"/>
+            <g transform="translate(250 180)">
+            <polygon points="0,-92 80,-46 80,46 0,92 -80,46 -80,-46" fill="url(#f-steel)"/>
+            <polygon points="0,-74 64,-37 64,37 0,74 -64,37 -64,-37" fill="none" stroke="#fff" stroke-opacity=".5"/>
+            <circle r="38" fill="#3d4d62"/>
+            <circle r="30" fill="#e0e6ee"/>
+            </g>
+            <g transform="translate(430 70)">
+            <rect x="-36" y="0" width="72" height="34" rx="3" fill="url(#f-steel)"/>
+            <rect x="-16" y="34" width="32" height="200" fill="url(#f-shaft)"/>
+            <path d="M-16 56L16 48M-16 72L16 64M-16 88L16 80M-16 104L16 96M-16 120L16 112M-16 136L16 128M-16 152L16 144M-16 168L16 160M-16 184L16 176M-16 200L16 192M-16 216L16 208" stroke="#3d4d62" stroke-opacity=".55" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(545 272)"><circle r="28" fill="#c8743f"/><circle r="28" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-dasharray="2 8"/><circle r="11" fill="#e3e9f0"/></g>
+            <path class="art-flow" d="M250 88V40H540" stroke="#c8743f" stroke-width="1.6" stroke-dasharray="4 6" fill="none"/>
+            <circle cx="540" cy="40" r="5" fill="#c8743f"/>
+            <g transform="translate(110 72)">
+            <circle r="22" fill="#3f8f6b"/>
+            <path d="M-9 0l6 6 12-13" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            </svg>
+            <span class="tag"><b>01</b>Batch · Quality · Dispatch</span>
+          </div>
+          <div class="visual-layer" style="--c:#c8553d; z-index:2">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="t-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9df"/><stop offset="1" stop-color="#eccab9"/></linearGradient>
+            <linearGradient id="t-cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a63f2c"/><stop offset=".4" stop-color="#e0735a"/><stop offset="1" stop-color="#8f3424"/></linearGradient>
+            <clipPath id="t-fabric"><rect x="340" y="40" width="260" height="274" rx="6"/></clipPath>
+            </defs>
+            <rect width="640" height="360" fill="url(#t-bg)"/>
+            <rect x="346" y="48" width="260" height="274" rx="6" fill="#7a3a2a" opacity=".12"/>
+            <g clip-path="url(#t-fabric)">
+            <rect x="340" y="40" width="260" height="274" fill="#f6e1d3"/>
+            <g stroke="#3e4c8f" stroke-width="9" opacity=".82">
+            <path d="M340 64H600M340 128H600M340 192H600M340 256H600"/>
+            </g>
+            <g stroke="#e0a03a" stroke-width="9" opacity=".78">
+            <path d="M372 40V314M436 40V314M500 40V314M564 40V314"/>
+            </g>
+            <g stroke="#fff" stroke-opacity=".55">
+            <path d="M340 96H600M340 160H600M340 224H600M340 288H600"/>
+            <path d="M404 40V314M468 40V314M532 40V314"/>
+            </g>
+            </g>
+            <ellipse cx="170" cy="292" rx="86" ry="14" fill="#7a2c1f" opacity=".2"/>
+            <path d="M120 70L220 70L250 290L90 290Z" fill="url(#t-cone)"/>
+            <g stroke="#f8c9b6" stroke-opacity=".55" stroke-width="1.5">
+            <path d="M114 110L226 110M110 140L230 140M106 170L234 170M102 200L238 200M98 230L242 230M94 260L246 260"/>
+            </g>
+            <ellipse cx="170" cy="70" rx="50" ry="10" fill="#ee9a80"/>
+            <ellipse cx="170" cy="70" rx="14" ry="3" fill="#7a2c1f"/>
+            <path d="M220 76C290 60 300 160 352 136" stroke="#c8553d" stroke-width="2.2" fill="none"/>
+            <g transform="translate(496 186)">
+            <rect width="56" height="36" rx="5" fill="#fff"/>
+            <rect x="8" y="8" width="30" height="20" rx="2" fill="none" stroke="#3e4c8f" stroke-width="1.5"/>
+            <rect x="13" y="13" width="20" height="10" rx="1" fill="none" stroke="#3e4c8f" stroke-width="1.2"/>
+            <rect x="42" y="13" width="8" height="10" rx="1" fill="#e0a03a"/>
+            <path class="art-twinkle" d="M64 8a14 14 0 0 1 0 20M70 2a22 22 0 0 1 0 32" stroke="#3e4c8f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+            </svg>
+            <span class="tag"><b>02</b>Yarn · Production · RFID</span>
+          </div>
+          <div class="visual-layer" style="--c:#2f7a52; z-index:3">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f3e5"/><stop offset="1" stop-color="#c9e1c1"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g-bg)"/>
+            <ellipse cx="190" cy="282" rx="120" ry="14" fill="#2f5a3c" opacity=".13"/>
+            <g transform="translate(150 60)">
+            <path d="M0 40L60 10L120 40L60 70Z" fill="#f2d3a3"/>
+            <path d="M0 40L60 70V130L0 100Z" fill="#dba465"/>
+            <path d="M60 70L120 40V100L60 130Z" fill="#c08748"/>
+            <path d="M30 25L90 55" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+            </g>
+            <g transform="translate(90 120)">
+            <path d="M0 40L60 10L120 40L60 70Z" fill="#f2d3a3"/>
+            <path d="M0 40L60 70V150L0 120Z" fill="#dba465"/>
+            <path d="M60 70L120 40V120L60 150Z" fill="#c08748"/>
+            <path d="M30 25L90 55" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+            <circle cx="30" cy="92" r="9" fill="#2f7a52"/>
+            <path d="M26 92l3 3 6-6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="art-flow" stroke="#2f7a52" stroke-width="1.6" stroke-dasharray="4 6" fill="none">
+            <path d="M290 200C350 200 360 110 418 110"/>
+            <path d="M290 200C360 200 380 200 440 200"/>
+            <path d="M290 200C350 200 360 290 418 290"/>
+            </g>
+            <circle cx="290" cy="200" r="7" fill="#2f7a52"/>
+            <g stroke="#2f7a52" stroke-opacity=".4" stroke-width="1.5">
+            <path d="M462 104L490 84M462 116L510 128M484 196L530 186M484 206L530 220M462 292L500 299"/>
+            </g>
+            <g fill="#4f9a6c">
+            <circle cx="440" cy="110" r="22"/><circle cx="462" cy="200" r="22"/><circle cx="440" cy="290" r="22"/>
+            </g>
+            <g fill="#e9f3e5"><circle cx="440" cy="110" r="8"/><circle cx="462" cy="200" r="8"/><circle cx="440" cy="290" r="8"/></g>
+            <g fill="#f0b45a">
+            <circle cx="500" cy="80" r="10"/><circle cx="520" cy="130" r="10"/><circle cx="540" cy="185" r="10"/>
+            <circle cx="540" cy="222" r="10"/><circle cx="510" cy="300" r="10"/>
+            </g>
+            <g fill="#2f7a52">
+            <rect x="572" y="290" width="10" height="24" rx="2" opacity=".45"/>
+            <rect x="588" y="276" width="10" height="38" rx="2" opacity=".6"/>
+            <rect x="604" y="282" width="10" height="32" rx="2" opacity=".75"/>
+            <rect x="620" y="262" width="10" height="52" rx="2"/>
+            </g>
+            </svg>
+            <span class="tag"><b>03</b>Distributors · Retail · Analytics</span>
+          </div>
+          <div class="visual-layer" style="--c:#c07a12; z-index:4">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eedf"/><stop offset="1" stop-color="#e6d0a8"/></linearGradient>
+            <linearGradient id="a-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5482a" stop-opacity=".35"/><stop offset="1" stop-color="#b5482a" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#a-bg)"/>
+            <g transform="translate(240 180)">
+            <g class="art-spin">
+            <g fill="#3b4a5e">
+            <circle r="92"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(30)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(60)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(90)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(120)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(150)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(180)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(210)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(240)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(270)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(300)"/>
+            <rect x="-13" y="-112" width="26" height="24" rx="3" transform="rotate(330)"/>
+            </g>
+            <circle r="66" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+            <g fill="#f1e5cd">
+            <circle cx="0" cy="-58" r="11"/><circle cx="50" cy="29" r="11"/><circle cx="-50" cy="29" r="11"/>
+            </g>
+            <circle r="34" fill="#f1e5cd"/>
+            <circle r="16" fill="#e3a23b"/>
+            </g>
+            </g>
+            <g transform="translate(408 118)">
+            <g class="art-spin-rev">
+            <g fill="#e3a23b">
+            <circle r="48"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(45)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(90)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(135)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(180)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(225)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(270)"/>
+            <rect x="-9" y="-62" width="18" height="16" rx="2" transform="rotate(315)"/>
+            </g>
+            <circle r="18" fill="#3b4a5e"/>
+            <circle r="6" fill="#f6eedf"/>
+            </g>
+            </g>
+            <path d="M420 300V290L460 250L490 270L530 210L570 230L600 205V300Z" fill="url(#a-area)"/>
+            <path d="M420 290L460 250L490 270L530 210L570 230L600 205" stroke="#b5482a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <circle cx="530" cy="210" r="5" fill="#b5482a"/>
+            <path d="M410 300H610" stroke="#3b4a5e" stroke-opacity=".35"/>
+            </svg>
+            <span class="tag"><b>04</b>Components · Quality · Warranty</span>
+          </div>
+          <div class="visual-layer" style="--c:#5b4bc4; z-index:5">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="s-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eeebfa"/><stop offset="1" stop-color="#d2cbf0"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#s-bg)"/>
+            <ellipse cx="270" cy="318" rx="110" ry="12" fill="#2d2470" opacity=".12"/>
+            <g transform="translate(170 0)">
+            <g transform="translate(0 250)"><path d="M0 0L100 50L200 0V12L100 62L0 12Z" fill="#2e2580"/><path d="M0 0L100 -50L200 0L100 50Z" fill="#4b3fa0"/></g>
+            <g transform="translate(0 200)"><path d="M0 0L100 50L200 0V12L100 62L0 12Z" fill="#4b3fa0"/><path d="M0 0L100 -50L200 0L100 50Z" fill="#6a5acd"/></g>
+            <g transform="translate(0 150)"><path d="M0 0L100 50L200 0V12L100 62L0 12Z" fill="#6a5acd"/><path d="M0 0L100 -50L200 0L100 50Z" fill="#9585e6"/></g>
+            <g class="art-bob">
+            <g transform="translate(0 92)"><path d="M0 0L100 50L200 0V12L100 62L0 12Z" fill="#1d8c81"/><path d="M0 0L100 -50L200 0L100 50Z" fill="#2ab3a6"/></g>
+            </g>
+            </g>
+            <g stroke="#6a5acd" stroke-opacity=".45" stroke-width="1.6" fill="none">
+            <path d="M470 90L530 140L480 200L560 230L500 280M530 140L560 230M480 200L500 280"/>
+            </g>
+            <path class="art-flow" d="M370 92H462" stroke="#2ab3a6" stroke-width="1.6" stroke-dasharray="4 6"/>
+            <g>
+            <circle cx="470" cy="90" r="16" fill="#2ab3a6" opacity=".22"/><circle cx="470" cy="90" r="7" fill="#2ab3a6"/>
+            <circle cx="530" cy="140" r="7" fill="#6a5acd"/>
+            <circle cx="480" cy="200" r="16" fill="#6a5acd" opacity=".2"/><circle cx="480" cy="200" r="7" fill="#6a5acd"/>
+            <circle cx="560" cy="230" r="7" fill="#2ab3a6"/>
+            <circle cx="500" cy="280" r="7" fill="#6a5acd"/>
+            </g>
+            <g transform="translate(590 70)"><path class="art-twinkle" d="M0 -18C2 -5 5 -2 18 0C5 2 2 5 0 18C-2 5 -5 2 -18 0C-5 -2 -2 -5 0 -18Z" fill="#f2b84b"/></g>
+            <g transform="translate(410 250) scale(.6)"><path class="art-twinkle" style="animation-delay:-1.3s" d="M0 -18C2 -5 5 -2 18 0C5 2 2 5 0 18C-2 5 -5 2 -18 0C-5 -2 -2 -5 0 -18Z" fill="#f2b84b"/></g>
+            </svg>
+            <span class="tag"><b>05</b>MVP · Cloud · AI</span>
+          </div>
+          <div class="visual-layer" style="--c:#24807c; z-index:6">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+            <linearGradient id="o-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f1ef"/><stop offset="1" stop-color="#bfe0dc"/></linearGradient>
+            <radialGradient id="o-globe" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#4fb8b1"/><stop offset="1" stop-color="#1c6764"/></radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#o-bg)"/>
+            <g transform="translate(230 180)">
+            <circle r="110" fill="url(#o-globe)"/>
+            <g fill="#8fd8cc" opacity=".55">
+            <path d="M-70 -40C-50 -70 -10 -72 6 -50C18 -32 -4 -18 -22 -12C-44 -4 -60 -18 -70 -40Z"/>
+            <path d="M20 10C44 0 74 12 78 36C82 60 56 78 34 70C12 62 0 24 20 10Z"/>
+            </g>
+            <g stroke="#fff" stroke-opacity=".4" fill="none">
+            <ellipse rx="44" ry="110"/><ellipse rx="84" ry="110"/>
+            <path d="M-110 0H110M-96 -54H96M-96 54H96"/>
+            </g>
+            </g>
+            <path class="art-flow" d="M300 120C380 60 460 80 520 150" stroke="#e0704f" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+            <circle cx="300" cy="120" r="6" fill="#e0704f"/>
+            <ellipse cx="548" cy="296" rx="72" ry="8" fill="#1c4f4c" opacity=".14"/>
+            <g transform="translate(470 160)">
+            <rect x="20" y="0" width="56" height="40" rx="3" fill="#e0704f"/>
+            <rect x="80" y="0" width="56" height="40" rx="3" fill="#f3a283"/>
+            <rect x="20" y="44" width="56" height="40" rx="3" fill="#f6c3a8"/>
+            <rect x="80" y="44" width="56" height="40" rx="3" fill="#e0704f"/>
+            <rect x="20" y="88" width="116" height="40" rx="3" fill="#24807c"/>
+            <path d="M40 108H116" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+            </g>
+            </svg>
+            <span class="tag"><b>06</b>Retail · Logistics · Trade</span>
+          </div>
+        </div>
+        <div class="scroll-index">
+          <span class="count"><b class="count-current">01</b> / 06</span>
+          <span class="label">Fasteners &amp; Industrial Manufacturing</span>
+          <div class="segs">
+          <button class="seg" type="button" style="--c:#4f6a8a" data-index="0" aria-label="Go to Fasteners &amp; Industrial Manufacturing" aria-current="true"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          <button class="seg" type="button" style="--c:#c8553d" data-index="1" aria-label="Go to Textile &amp; Apparel"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          <button class="seg" type="button" style="--c:#2f7a52" data-index="2" aria-label="Go to FMCG &amp; Distribution"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          <button class="seg" type="button" style="--c:#c07a12" data-index="3" aria-label="Go to Automotive &amp; Components"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          <button class="seg" type="button" style="--c:#5b4bc4" data-index="4" aria-label="Go to Startups &amp; Technology Companies"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          <button class="seg" type="button" style="--c:#24807c" data-index="5" aria-label="Go to Other Growing Businesses"><span class="seg-track"><span class="seg-fill"></span></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-steps">
+        <article class="step is-active" id="industry-01" style="--c:#4f6a8a">
+          <p class="step-num">01</p>
+          <h3>Fasteners &amp; Industrial Manufacturing</h3>
+          <p class="kicker">Typical applications</p>
+          <ul class="capabilities">
+            <li>Production and batch traceability</li>
+            <li>Quality control and rejection analysis</li>
+            <li>Raw material and inventory management</li>
+            <li>RFQ and quotation automation</li>
+            <li>Supplier and dispatch management</li>
+          </ul>
+        </article>
+        <article class="step" id="industry-02" style="--c:#c8553d">
+          <p class="step-num">02</p>
+          <h3>Textile &amp; Apparel</h3>
+          <p class="kicker">Typical applications</p>
+          <ul class="capabilities">
+            <li>Fabric and yarn inventory management</li>
+            <li>Production planning and tracking</li>
+            <li>RFID-enabled material tracking</li>
+            <li>Order fulfilment and shipment management</li>
+            <li>Demand forecasting and wastage analysis</li>
+          </ul>
+        </article>
+        <article class="step" id="industry-03" style="--c:#2f7a52">
+          <p class="step-num">03</p>
+          <h3>FMCG &amp; Distribution</h3>
+          <p class="kicker">Typical applications</p>
+          <ul class="capabilities">
+            <li>Distributor and retailer management</li>
+            <li>Inventory and expiry tracking</li>
+            <li>Demand forecasting</li>
+            <li>Supply chain optimisation</li>
+            <li>Sales and consumer analytics</li>
+          </ul>
+        </article>
+        <article class="step" id="industry-04" style="--c:#c07a12">
+          <p class="step-num">04</p>
+          <h3>Automotive &amp; Components</h3>
+          <p class="kicker">Typical applications</p>
+          <ul class="capabilities">
+            <li>Component and spare parts tracking</li>
+            <li>Manufacturing quality analytics</li>
+            <li>Vendor and procurement management</li>
+            <li>Production monitoring</li>
+            <li>Warranty and customer service automation</li>
+          </ul>
+        </article>
+        <article class="step" id="industry-05" style="--c:#5b4bc4">
+          <p class="step-num">05</p>
+          <h3>Startups &amp; Technology Companies</h3>
+          <p class="kicker">Typical applications</p>
+          <ul class="capabilities">
+            <li>Minimum viable product development</li>
+            <li>End-to-end product engineering</li>
+            <li>Cloud infrastructure and deployment</li>
+            <li>AI-powered product development</li>
+            <li>Scalable data platforms and automation</li>
+          </ul>
+        </article>
+        <article class="step" id="industry-06" style="--c:#24807c">
+          <p class="step-num">06</p>
+          <h3>Other Growing Businesses</h3>
+          <p class="kicker">Including</p>
+          <ul class="capabilities">
+            <li>Retail and e-commerce</li>
+            <li>Logistics and warehousing</li>
+            <li>Import and export businesses</li>
+            <li>Wholesale and distribution</li>
+            <li>Service-based businesses</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="industries-foot reveal">
+      <p class="disclaimer">The areas above describe our capabilities and the problems we are equipped to solve. They are not a list of completed client engagements.</p>
+      <a class="cta-link" href="#contact">
+        <span><span class="cta-muted">Don't see your industry?</span> <span class="cta-strong">Let's understand your business.</span></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ABOUT US
+     ========================================================= -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">About Us</p>
+      <h2 id="about-title">Engineers who <em>understand business.</em></h2>
+    </div>
+    <div class="about-copy reveal">
+      <p>We are a founder-led technology company bringing together experience across enterprise engineering, startups and product development.</p>
+      <p>Our team has worked with established organisations and emerging startups, building software products, developing data infrastructure, automating business processes and delivering technology solutions to real operational challenges.</p>
+      <p>We have helped startups translate ideas into functional products, taking ownership across the development lifecycle, from initial discovery and architecture to deployment and ongoing improvements.</p>
+      <p>Today, we bring that experience to growing businesses looking to modernise their operations, improve efficiency and build a stronger technological foundation for the future.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     WHERE OUR ENGINEERS HAVE WORKED
+     Logo files live in logos/. Sources: IBM, Microsoft, Volkswagen and
+     Publicis Sapient from Wikimedia Commons; KnowBe4 from knowbe4.com.
+     If a file is missing, the company name is shown as text instead.
+     These are trademarks: confirm you may use them before publishing.
+     ========================================================= -->
+<section class="alumni" id="alumni" aria-labelledby="alumni-title">
+  <div class="wrap">
+    <div class="alumni-head reveal">
+      <div>
+        <p class="eyebrow">Where our engineers have worked</p>
+        <h2 id="alumni-title">Experience shaped at <em>global organisations.</em></h2>
+      </div>
+      <p class="alumni-note">These organisations reflect the individual professional experience of our team members. They are not clients, and their names do not imply endorsement.</p>
+    </div>
+  </div>
+  <div class="marquee reveal">
+    <div class="marquee-track">
+      <ul class="logo-list" aria-label="Organisations our engineers have worked at">
+        <!-- --h balances the logos optically (wide wordmarks shorter, the round VW mark taller) -->
+        <li class="logo-item"><span class="logo-mark"><img src="logos/ibm.svg" alt="" style="--h:34px" onerror="this.closest('.logo-item').classList.add('no-logo')"></span><span class="wordmark">IBM</span></li>
+        <li class="logo-item"><span class="logo-mark"><img src="logos/knowbe4.svg" alt="" style="--h:26px" onerror="this.closest('.logo-item').classList.add('no-logo')"></span><span class="wordmark">KnowBe4</span></li>
+        <li class="logo-item"><span class="logo-mark"><img src="logos/volkswagen.svg" alt="" style="--h:46px" onerror="this.closest('.logo-item').classList.add('no-logo')"></span><span class="wordmark">Volkswagen</span></li>
+        <li class="logo-item"><span class="logo-mark"><img src="logos/microsoft.svg" alt="" style="--h:30px" onerror="this.closest('.logo-item').classList.add('no-logo')"></span><span class="wordmark">Microsoft</span></li>
+        <li class="logo-item"><span class="logo-mark"><img src="logos/publicis-sapient.svg" alt="" style="--h:42px" onerror="this.closest('.logo-item').classList.add('no-logo')"></span><span class="wordmark">Publicis Sapient</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     OUR EXPERIENCE
+     ========================================================= -->
+<section class="experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="experience-head reveal">
+      <div>
+        <p class="eyebrow">Our Experience</p>
+        <h2 id="experience-title">Four areas. <em>One standard.</em></h2>
+      </div>
+    </div>
+    <div class="experience-grid reveal">
+      <article class="exp-item">
+        <span class="num">01</span>
+        <h3>Enterprise Engineering</h3>
+        <p>Professional experience working with large-scale systems, cloud platforms, complex data environments and enterprise applications.</p>
+      </article>
+      <article class="exp-item">
+        <span class="num">02</span>
+        <h3>Startup &amp; Product Development</h3>
+        <p>Experience collaborating with startup founders, developing products from the ground up and delivering functional solutions that address market and customer needs.</p>
+      </article>
+      <article class="exp-item">
+        <span class="num">03</span>
+        <h3>Business Process Automation</h3>
+        <p>Expertise in identifying operational inefficiencies and replacing repetitive manual processes with intelligent, reliable systems.</p>
+      </article>
+      <article class="exp-item">
+        <span class="num">04</span>
+        <h3>End-to-End Ownership</h3>
+        <p>Experience managing the complete technology lifecycle, including consultation, architecture, development, testing, deployment and maintenance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MEET THE FOUNDERS
+     ========================================================= -->
+<section class="founders" id="founders" aria-labelledby="founders-title">
+  <div class="wrap">
+    <div class="founders-head reveal">
+      <div>
+        <p class="eyebrow">Meet the Founders</p>
+        <h2 id="founders-title">The people behind <em>the solutions.</em></h2>
+      </div>
+      <p class="lede">Our founders come from diverse engineering backgrounds, with experience spanning multinational organisations, technology startups and independent product development. We share a common ambition to make sophisticated technology accessible, practical and valuable for growing businesses.</p>
+    </div>
+
+    <!-- Expertise is split three ways: data & cloud / AI & analytics / DevOps & reliability.
+         Employers are shown as individual professional experience, not company clients. -->
+    <div class="founder-grid">
+      <article class="founder reveal">
+        <p class="founder-num">01</p>
+        <h3>Sohail Iqrar</h3>
+        <p class="role">Co-Founder · Data Platforms &amp; Cloud</p>
+        <p class="bio">Sohail brings enterprise data engineering experience from IBM and KnowBe4, building scalable data platforms, modernising legacy systems and automating complex workflows. He leads data architecture and cloud strategy, turning operational challenges into platforms businesses can adopt and maintain.</p>
+        <ul class="leads" aria-label="Leads">
+          <li>Data architecture</li><li>Cloud platforms</li><li>Process automation</li>
+        </ul>
+        <p class="prev-exp">
+          <span class="label">Experience</span>
+          <span class="org">IBM</span><span aria-hidden="true">·</span><span class="org">KnowBe4</span>
+        </p>
+        <a class="linkedin" href="https://www.linkedin.com/in/sohail-iqrar/" target="_blank" rel="noopener" aria-label="Sohail Iqrar on LinkedIn (opens in a new tab)">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="founder reveal">
+        <p class="founder-num">02</p>
+        <h3>Khushi Jangir</h3>
+        <p class="role">Co-Founder · AI &amp; Analytics</p>
+        <p class="bio">A data engineer at Publicis Sapient, Khushi builds cloud-native pipelines, event-driven architectures and analytics on GCP and Azure. As an intern on Microsoft's Cognitive AI Services team, Khushi built LLM-powered conversational systems and NLP pipelines that made automated summarisation 85% more efficient.</p>
+        <ul class="leads" aria-label="Leads">
+          <li>AI &amp; LLM solutions</li><li>Analytics &amp; BI</li><li>Backend APIs</li>
+        </ul>
+        <p class="prev-exp">
+          <span class="label">Experience</span>
+          <span class="org">Publicis Sapient</span><span aria-hidden="true">·</span><span class="org">Microsoft</span>
+        </p>
+        <a class="linkedin" href="https://www.linkedin.com/in/khushi-jangir-9763131bb" target="_blank" rel="noopener" aria-label="Khushi Jangir on LinkedIn (opens in a new tab)">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="founder reveal">
+        <p class="founder-num">03</p>
+        <h3>Dewansh Jangir</h3>
+        <p class="role">Co-Founder · DevOps &amp; Reliability</p>
+        <p class="bio">A software engineer at Volkswagen Group Technology Solutions India, Dewansh designs multi-environment CI/CD pipelines, has led IIS production server migrations and resolves critical production incidents. A deployment automation tool Dewansh built cut licence deployments from an hour to two minutes.</p>
+        <ul class="leads" aria-label="Leads">
+          <li>CI/CD &amp; DevOps</li><li>Infrastructure</li><li>Production reliability</li>
+        </ul>
+        <p class="prev-exp">
+          <span class="label">Experience</span>
+          <span class="org">Volkswagen Group</span>
+        </p>
+        <a class="linkedin" href="https://www.linkedin.com/in/dewansh-jangir/" target="_blank" rel="noopener" aria-label="Dewansh Jangir on LinkedIn (opens in a new tab)">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> PferdN</span>
+    <a href="mailto:support@pferdn.in">support@pferdn.in</a>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Logo: plays once on load; hovering the logo replays it (once the previous run has finished)
+  const brand = document.querySelector('.brand');
+  const logo  = brand.querySelector('.pferdn-logo');
+  let logoBusy = true;
+  logo.addEventListener('animationend', e => { if (e.animationName === 'pl-n') logoBusy = false; });
+  brand.addEventListener('mouseenter', () => {
+    if (logoBusy) return;
+    logoBusy = true;
+    logo.classList.remove('pl-play');
+    void logo.getBoundingClientRect();     // restart the CSS animations
+    logo.classList.add('pl-play');
+  });
+
+  // Header border on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- Industries scroll scene ----------
+  const scroller = document.querySelector('.industry-scroller');
+  const steps    = [...scroller.querySelectorAll('.step')];
+  const layers   = [...scroller.querySelectorAll('.visual-layer')];
+  const segs     = [...scroller.querySelectorAll('.seg')];
+  const fills    = segs.map(s => s.querySelector('.seg-fill'));
+  const pinned   = scroller.querySelector('.scroll-visual');
+  const countEl  = scroller.querySelector('.count-current');
+  const labelEl  = scroller.querySelector('.scroll-index .label');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  let active = 0;
+
+  // The line in the viewport where a step becomes active: screen centre on desktop,
+  // centre of the space below the pinned picture on small screens.
+  function triggerLine() {
+    if (getComputedStyle(scroller).display === 'block') {
+      const bottom = pinned.getBoundingClientRect().bottom;
+      return bottom + (innerHeight - bottom) * 0.3;
+    }
+    return innerHeight / 2;
+  }
+
+  function setActive(i) {
+    active = i;
+    steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    layers.forEach((l, j) => l.classList.toggle('is-active', j === i));
+    segs.forEach((s, j) => j === i ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current'));
+    scroller.style.setProperty('--active-c', steps[i].style.getPropertyValue('--c'));
+    countEl.textContent = String(i + 1).padStart(2, '0');
+    labelEl.textContent = steps[i].querySelector('h3').textContent;
+  }
+
+  function update() {
+    const line = triggerLine();
+    const rects = steps.map(s => s.getBoundingClientRect());
+    let a = 0;
+    rects.forEach((r, i) => { if (r.top <= line) a = i; });
+    if (a !== active) setActive(a);
+
+    // Scrubbed wipe: picture i reveals as step i's top edge passes the line
+    const span = innerHeight * 0.4;
+    layers.forEach((layer, i) => {
+      const r = i === 0 ? 1
+        : reduceMotion ? (i <= a ? 1 : 0)
+        : clamp((line - rects[i].top) / span + 0.5, 0, 1);
+      layer.style.setProperty('--r', r.toFixed(4));
+    });
+
+    // Progress bars: how far you've scrolled through each step
+    rects.forEach((r, i) => {
+      fills[i].style.transform = `scaleX(${clamp((line - r.top) / r.height, 0, 1).toFixed(4)})`;
+    });
+  }
+
+  segs.forEach((seg, i) => seg.addEventListener('click', () => {
+    const r = steps[i].getBoundingClientRect();
+    window.scrollTo({
+      top: window.scrollY + r.top - triggerLine() + Math.min(r.height / 2, innerHeight * 0.25),
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  }));
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // ---------- Logo marquee ----------
+  // Clone the list until one half of the track is wider than the viewport,
+  // then scroll the track by exactly half for a seamless loop.
+  // Runs immediately (not on window load) so slow fonts or logo files can't delay it;
+  // one spare copy covers width changes when the web font or a logo file arrives.
+  (() => {
+    const marquee = document.querySelector('.marquee');
+    if (!marquee || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const track = marquee.querySelector('.marquee-track');
+    const list  = track.querySelector('.logo-list');
+    marquee.classList.add('running');            // switch to a single row before measuring
+    const half  = Math.ceil(marquee.offsetWidth / list.offsetWidth) + 1;
+    for (let i = 1; i < half * 2; i++) {
+      const copy = list.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.removeAttribute('aria-label');
+      copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+      track.appendChild(copy);
+    }
+    track.style.setProperty('--marquee-dur', `${Math.round((list.offsetWidth * half) / 45)}s`); // ~45px per second
+  })();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
